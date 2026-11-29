@@ -3,7 +3,6 @@ using System.Collections;
 using _Scripts.Models.Save;
 using JetBrains.Annotations;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GameManager : Singleton<GameManager>, IInitialize
 {
@@ -30,6 +29,15 @@ public class GameManager : Singleton<GameManager>, IInitialize
     [SerializeField] private UpgradeManager upgradeManager;
 
     [SerializeField] private NotificationController _notificationController;
+    [SerializeField] private NotificationController secondaryNotification;
+    [SerializeField] private GameObject clickUpgradeBadge;
+    [SerializeField] private GameObject incomeUpgradeBadge;
+
+    private bool upgradeAvailabilityDirty;
+    private bool clickUpgradeAvailable;
+    private bool incomeUpgradeAvailable;
+    private bool clickNotificationPending;
+    private bool incomeNotificationPending;
 
     void IInitialize.Initialize()
     {
@@ -43,6 +51,7 @@ public class GameManager : Singleton<GameManager>, IInitialize
         scoreValue.Value = rgd.Coins;
         powerValue.Value = upgradeManager.GetPowerValue();
         incomeValue.Value = shopManager.GetIncomeValue();
+        MarkUpgradeAvailabilityDirty();
     }
 
     private SavedGameData CurrentGameData() => new SavedGameData
@@ -79,6 +88,8 @@ public class GameManager : Singleton<GameManager>, IInitialize
     private void OnEnable()
     {
         incomeObserver.OnValueChanged += IncomeUpdate;
+        scoreObserver.OnValueChanged += MarkUpgradeAvailabilityDirty;
+        GameEvents.OnUpgradePurchased += MarkUpgradeAvailabilityDirty;
         
         Debug.Log($"Start income {scoreValue.Value}");
         scoreObserver.Changing();
@@ -89,10 +100,82 @@ public class GameManager : Singleton<GameManager>, IInitialize
         _autoSaveCoroutine = StartCoroutine(AutoSave_Coroutine());
     }
 
-    private void Update()
+    private void MarkUpgradeAvailabilityDirty() => upgradeAvailabilityDirty = true;
+
+    private void LateUpdate()
     {
-        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame && _notificationController != null)
-            _notificationController.gameObject.SetActive(true);
+        if (upgradeAvailabilityDirty)
+        {
+            upgradeAvailabilityDirty = false;
+            RefreshUpgradeAvailability();
+        }
+
+        if (clickNotificationPending && TryShowUpgradeNotification(isIncome: false))
+            clickNotificationPending = false;
+        if (incomeNotificationPending && TryShowUpgradeNotification(isIncome: true))
+            incomeNotificationPending = false;
+    }
+
+    private bool TryShowUpgradeNotification(bool isIncome)
+    {
+        if (_notificationController == null ||
+            _notificationController.IsShowingUpgrade(isIncome) ||
+            (secondaryNotification != null && secondaryNotification.IsShowingUpgrade(isIncome)))
+            return false;
+
+        var notification = _notificationController.gameObject.activeSelf
+            ? secondaryNotification
+            : _notificationController;
+        if (notification == null || notification.gameObject.activeSelf)
+            return false;
+
+        notification.ShowUpgradeNotification(isIncome, _notificationController);
+        return true;
+    }
+
+    private void RefreshUpgradeAvailability()
+    {
+        long score = scoreValue.Value;
+        bool canBuyClick = HasAvailableClickUpgrade(score);
+        bool canBuyIncome = HasAvailableIncomeUpgrade(score);
+
+        clickNotificationPending = canBuyClick && (clickNotificationPending || !clickUpgradeAvailable);
+        incomeNotificationPending = canBuyIncome && (incomeNotificationPending || !incomeUpgradeAvailable);
+        clickUpgradeAvailable = canBuyClick;
+        incomeUpgradeAvailable = canBuyIncome;
+
+        if (clickUpgradeBadge != null)
+            clickUpgradeBadge.SetActive(canBuyClick);
+        if (incomeUpgradeBadge != null)
+            incomeUpgradeBadge.SetActive(canBuyIncome);
+    }
+
+    private bool HasAvailableClickUpgrade(long score)
+    {
+        foreach (var upgrade in upgradeClickItem.Upgrades)
+        {
+            var state = upgradeManager.GetStateItem(upgrade.Id);
+            if (state.IsSecret)
+                UpgradeEconomyService.TryUnlockByPreviousId(state, upgradeManager.GetPreviousStateItem(upgrade.Id));
+            if (UpgradeEconomyService.CanBuyClickUpgrade(upgrade, state, score))
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool HasAvailableIncomeUpgrade(long score)
+    {
+        foreach (var upgrade in upgradeIncomeItem.Upgrades)
+        {
+            var state = shopManager.GetStateItem(upgrade.Id);
+            if (state.IsSecret)
+                UpgradeEconomyService.TryUnlockByPreviousId(state, shopManager.GetPreviousStateItem(upgrade.Id));
+            if (UpgradeEconomyService.CanBuyIncomeUpgrade(upgrade, state, score))
+                return true;
+        }
+
+        return false;
     }
 
     private void IncomeUpdate()
@@ -124,6 +207,8 @@ public class GameManager : Singleton<GameManager>, IInitialize
     private void OnDisable()
     {
         incomeObserver.OnValueChanged -= IncomeUpdate;
+        scoreObserver.OnValueChanged -= MarkUpgradeAvailabilityDirty;
+        GameEvents.OnUpgradePurchased -= MarkUpgradeAvailabilityDirty;
         
         if (_autoSaveCoroutine != null)
             StopCoroutine(_autoSaveCoroutine);
@@ -157,6 +242,7 @@ public class GameManager : Singleton<GameManager>, IInitialize
         scoreValue.Value = 0;
         shopManager.Reset();
         upgradeManager.Reset();
+        MarkUpgradeAvailabilityDirty();
         powerValue.Value = upgradeManager.GetPowerValue();
         incomeValue.Value = shopManager.GetIncomeValue();
         
