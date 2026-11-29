@@ -387,8 +387,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Whack a mole
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
-  m_sharedMaterial: {fileID: -5943781471157792702, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  m_sharedMaterial: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -470,7 +470,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedLabel
   russian: "\u041F\u043E\u0439\u043C\u0430\u0439 \u043A\u0440\u043E\u0442\u0430"
-  russianFont: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  russianFont: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  russianFontSize: 0
 --- !u!1 &4416742713956706921
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,9 +507,9 @@ RectTransform:
   - {fileID: 3636166925820647069}
   m_Father: {fileID: 6652393902939583740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 549.985, y: -597.35}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 865.1, y: 175.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3128529154092195798
@@ -715,9 +716,9 @@ RectTransform:
   - {fileID: 1731380503510055461}
   m_Father: {fileID: 6652393902939583740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 549.985, y: -798.25}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 865.1, y: 175.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &552614093805866104
@@ -983,9 +984,9 @@ RectTransform:
   - {fileID: 4811415767369092781}
   m_Father: {fileID: 6652393902939583740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 549.985, y: -999.14996}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 865.1, y: 175.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4480109635188679900
@@ -1257,9 +1258,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6652393902939583740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 549.985, y: -181.75}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 837.78, y: 203.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2574068993395057724
@@ -1292,8 +1293,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PC
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 4718bdd391305ef449f5f2f136f2400a, type: 2}
-  m_sharedMaterial: {fileID: 5559987926979251615, guid: 4718bdd391305ef449f5f2f136f2400a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  m_sharedMaterial: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1376,6 +1377,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedLabel
   russian: "\u041A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440"
   russianFont: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  russianFontSize: 0
 --- !u!1 &7220877148204115004
 GameObject:
   m_ObjectHideFlags: 0
@@ -1411,9 +1413,9 @@ RectTransform:
   - {fileID: 2664899802568454118}
   m_Father: {fileID: 6652393902939583740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 549.985, y: -396.45}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 865.1, y: 175.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8277593915799855468
@@ -1578,8 +1580,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Fruit School
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
-  m_sharedMaterial: {fileID: -5943781471157792702, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  m_sharedMaterial: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1661,7 +1663,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedLabel
   russian: "\u0424\u0440\u0443\u043A\u0442\u043E\u0432\u0430\u044F \u0448\u043A\u043E\u043B\u0430"
-  russianFont: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  russianFont: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  russianFontSize: 0
 --- !u!1 &7653120936074832681
 GameObject:
   m_ObjectHideFlags: 0
@@ -1805,8 +1808,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Pop it
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
-  m_sharedMaterial: {fileID: -5943781471157792702, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  m_sharedMaterial: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1888,7 +1891,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedLabel
   russian: "\u041F\u043E\u043F-\u0438\u0442"
-  russianFont: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  russianFont: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  russianFontSize: 0
 --- !u!1 &8952872477304481956
 GameObject:
   m_ObjectHideFlags: 0
@@ -1957,8 +1961,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Flappy Pinguin
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
-  m_sharedMaterial: {fileID: -5943781471157792702, guid: 62b8b5a785f46ab448701cdce03f06bf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  m_sharedMaterial: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2040,4 +2044,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedLabel
   russian: "\u041B\u0435\u0442\u0443\u0447\u0438\u0439 \u043F\u0438\u043D\u0433\u0432\u0438\u043D"
-  russianFont: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+  russianFont: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+  russianFontSize: 0
