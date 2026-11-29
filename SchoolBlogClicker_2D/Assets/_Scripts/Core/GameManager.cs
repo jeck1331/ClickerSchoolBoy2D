@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using _Scripts.Models.Save;
 using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : Singleton<GameManager>, IInitialize
 {
@@ -26,6 +28,8 @@ public class GameManager : Singleton<GameManager>, IInitialize
     
     [SerializeField] private ShopManager shopManager;
     [SerializeField] private UpgradeManager upgradeManager;
+
+    [SerializeField] private NotificationController _notificationController;
 
     void IInitialize.Initialize()
     {
@@ -83,6 +87,12 @@ public class GameManager : Singleton<GameManager>, IInitialize
         IncomeUpdate();
 
         _autoSaveCoroutine = StartCoroutine(AutoSave_Coroutine());
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame && _notificationController != null)
+            _notificationController.gameObject.SetActive(true);
     }
 
     private void IncomeUpdate()
