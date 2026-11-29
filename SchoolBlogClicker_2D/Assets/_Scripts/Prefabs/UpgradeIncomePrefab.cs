@@ -50,7 +50,7 @@ namespace _Scripts.Prefabs
             priceText.text = isSecret ? GameText.Choose("Locked", "Закрыто")
                 : price.HasValue ? GameText.Buy(price.Value.ScoreViewFromNumber()) : GameText.Choose("Max", "Макс.");
             incomeText.text = isSecret ? string.Empty
-                : $"+{GameText.Number(UIntValue.ToCoins(_data.Income))}{GameText.Choose(" / sec", " / сек")}";
+                : $"+{GameText.Number(UIntValue.ToCoins(_data.Income))}{GameText.Choose(" /sec", " /сек")}";
             descriptionText.text = isSecret
                 ? GameText.Choose("Buy the previous source", "Купи предыдущий источник")
                 : localized?.Description ?? _data.Description;

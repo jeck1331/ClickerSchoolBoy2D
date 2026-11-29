@@ -59,7 +59,7 @@ public class UiManager : MonoBehaviour, ISubscribe, IInitialize
     
     private void UpdatePowerText()
     {
-        powerText.text = $"{GameText.Number(clickPower.CoinValue)}{GameText.Choose(" / tap", " / клик")}";
+        powerText.text = $"{GameText.Number(clickPower.CoinValue)}{GameText.Choose(" /tap", " /тап")}";
     }
     
     private void UpdateIncomeText()

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f9b1c805da44a3b8eb735da99bb4aa, type: 3}
   m_Name: ScoreValue
   m_EditorClassIdentifier: Assembly-CSharp::ULongValue
-  value: 0
+  value: 21
   observers:
   - {fileID: 11400000, guid: c7d62fba8abb4b042818ca58d75045cd, type: 2}

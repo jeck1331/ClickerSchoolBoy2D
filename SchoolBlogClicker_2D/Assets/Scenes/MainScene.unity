@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &8120688 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2912645316107313248, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
+  m_PrefabInstance: {fileID: 1362527442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &23698112 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7644351334358867254, guid: 1435725d98e778b41a855b2d7d7a0287, type: 3}
@@ -7962,7 +7973,7 @@ MonoBehaviour:
   miniGamesMenuUI: {fileID: 1937550436}
   tapZoneGm: {fileID: 1251624134}
   coinsText: {fileID: 375058762}
-  powerText: {fileID: 0}
+  powerText: {fileID: 8120688}
   passiveIncomeText: {fileID: 1310783103}
   animator: {fileID: 375058764}
   score: {fileID: 11400000, guid: 2acb08f048717f94f87c3d9df2271f1a, type: 2}
@@ -8523,9 +8534,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1051251268}
     m_Modifications:
+    - target: {fileID: 2744344860246264845, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_Name
+      value: IncomeImg
+      objectReference: {fileID: 0}
     - target: {fileID: 3132707562187745770, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
       propertyPath: m_Name
       value: CPS_Field
+      objectReference: {fileID: 0}
+    - target: {fileID: 5244988274454897011, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+    - target: {fileID: 5244988274454897011, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+    - target: {fileID: 5244988274454897011, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5680477076168379267, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_Name
+      value: IncomeLabel
       objectReference: {fileID: 0}
     - target: {fileID: 6898019591748535212, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
       propertyPath: m_AnchorMax.y
@@ -8637,6 +8668,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8404415437104526643, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9144190998239489251, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+    - target: {fileID: 9144190998239489251, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
+    - target: {fileID: 9144190998239489251, guid: 786e4d306f6298f428568a14fd3966fb, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -13600,7 +13643,7 @@ PrefabInstance:
     - target: {fileID: 2912645316107313248, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 4718bdd391305ef449f5f2f136f2400a, type: 2}
+      objectReference: {fileID: 11400000, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
     - target: {fileID: 2912645316107313248, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_fontStyle
       value: 1
@@ -13632,7 +13675,7 @@ PrefabInstance:
     - target: {fileID: 2912645316107313248, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 5559987926979251615, guid: 4718bdd391305ef449f5f2f136f2400a, type: 2}
+      objectReference: {fileID: 1588686379528278074, guid: 29d0971afd7114642b802ee8aecce87e, type: 2}
     - target: {fileID: 2912645316107313248, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_TextWrappingMode
       value: 0
@@ -13648,6 +13691,10 @@ PrefabInstance:
     - target: {fileID: 2912645316107313248, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3014444827731234784, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
+      propertyPath: m_Name
+      value: PowerLabel
       objectReference: {fileID: 0}
     - target: {fileID: 3971218472930438623, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_Pivot.x
@@ -13729,10 +13776,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7541854531882914369, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
+      propertyPath: m_Name
+      value: PowerText
+      objectReference: {fileID: 0}
     - target: {fileID: 7898609448356678261, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -8240993063580608654, guid: df562ec39731f6647aa07904ac60f961, type: 3}
+    - target: {fileID: 7916862234403409521, guid: ea192f07c02851043a3dc5d4bfb3fbef, type: 3}
+      propertyPath: m_Name
+      value: TapImg
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
