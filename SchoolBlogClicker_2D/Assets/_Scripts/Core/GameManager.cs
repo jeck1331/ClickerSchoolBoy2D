@@ -7,11 +7,14 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>, IInitialize
 {
+    private const double MaxOfflineIncomeSeconds = 24 * 60 * 60;
+
     private SaveGameSystem _saveGameSystem;
     private int coinRemainder;
     private int incomeRate;
     private double lastIncomeTime;
     private double pendingIncomeUnits;
+    private DateTime? pauseStartedUtc;
     [CanBeNull] private Coroutine _autoSaveCoroutine;
     [CanBeNull] private Coroutine _incomeCoroutine;
 
@@ -42,6 +45,7 @@ public class GameManager : Singleton<GameManager>, IInitialize
     private readonly Queue<AchievementItem> achievementNotifications = new();
 
     public AchievementSystem Achievements { get; private set; }
+    public long OfflineIncomeCoins { get; private set; }
 
     void IInitialize.Initialize()
     {
@@ -55,6 +59,9 @@ public class GameManager : Singleton<GameManager>, IInitialize
         scoreValue.Value = rgd.Coins;
         powerValue.Value = upgradeManager.GetPowerValue();
         incomeValue.Value = shopManager.GetIncomeValue();
+        // Returning from another scene in this session does not count as offline time.
+        CreditOfflineIncome(rgd.LastTimeExit, SaveGameSystem.SessionStartedUtc);
+        _saveGameSystem.Save(CurrentGameData());
 
         var catalog = Resources.Load<AchievementItemsSO>("StaticData/AchievementItems");
         Achievements = new AchievementSystem(catalog, ReadAchievementMetric);
@@ -68,20 +75,58 @@ public class GameManager : Singleton<GameManager>, IInitialize
         Coins = scoreValue.Value,
         CoinRemainder = coinRemainder,
         CoinRemainderScale = UIntValue.UnitsPerCoin,
+        LastTimeExit = pauseStartedUtc ?? DateTime.UtcNow,
         UpgradeClickTree = upgradeManager.GetDataToSave(),
         UpgradeIncomeTree = shopManager.GetDataToSave()
     };
 
     private IEnumerator AutoSave_Coroutine()
     {
+        var interval = new WaitForSeconds(30);
         while (true)
         {
-            yield return new WaitForSeconds(30);
+            yield return interval;
 
-            _saveGameSystem.Save(CurrentGameData());
-
-            Debug.Log("AutoSave executed");
+            if (!pauseStartedUtc.HasValue)
+                SaveProgress();
         }
+    }
+
+    private void SaveProgress()
+    {
+        CreditIncomeUntil(Time.timeAsDouble);
+        _saveGameSystem.Save(CurrentGameData());
+    }
+
+    private void CreditOfflineIncome(DateTime sinceUtc, DateTime untilUtc)
+    {
+        if (sinceUtc == default || incomeValue.Value <= 0) return;
+
+        double seconds = Math.Clamp((untilUtc - sinceUtc).TotalSeconds, 0, MaxOfflineIncomeSeconds);
+        long units = (long)(incomeValue.Value * seconds);
+        if (units == 0) return;
+
+        OfflineIncomeCoins += EarnCoinUnits(units);
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (_saveGameSystem == null || !isActiveAndEnabled || paused == pauseStartedUtc.HasValue) return;
+
+        if (paused)
+        {
+            CreditIncomeUntil(Time.timeAsDouble);
+            pauseStartedUtc = DateTime.UtcNow;
+        }
+        else
+        {
+            DateTime sinceUtc = pauseStartedUtc.Value;
+            pauseStartedUtc = null;
+            lastIncomeTime = Time.timeAsDouble;
+            CreditOfflineIncome(sinceUtc, DateTime.UtcNow);
+        }
+
+        SaveProgress();
     }
     
     private IEnumerator Income_Coroutine()
@@ -96,6 +141,7 @@ public class GameManager : Singleton<GameManager>, IInitialize
 
     private void OnEnable()
     {
+        SaveGameSystem.TrackExitOutsideMainScene(false);
         incomeObserver.OnValueChanged += IncomeUpdate;
         scoreObserver.OnValueChanged += MarkUpgradeAvailabilityDirty;
         GameEvents.OnUpgradePurchased += MarkUpgradeAvailabilityDirty;
@@ -226,6 +272,8 @@ public class GameManager : Singleton<GameManager>, IInitialize
 
     private void CreditIncomeUntil(double now)
     {
+        if (pauseStartedUtc.HasValue) return;
+
         if (incomeRate > 0)
             pendingIncomeUnits += incomeRate * (now - lastIncomeTime);
 
@@ -247,17 +295,23 @@ public class GameManager : Singleton<GameManager>, IInitialize
         GameEvents.OnUpgradePurchased -= RefreshAchievements;
         
         if (_autoSaveCoroutine != null)
+        {
             StopCoroutine(_autoSaveCoroutine);
+            _autoSaveCoroutine = null;
+        }
         if (_incomeCoroutine != null)
         {
             StopCoroutine(_incomeCoroutine);
             _incomeCoroutine = null;
         }
 
-        CreditIncomeUntil(Time.timeAsDouble);
+        if (_saveGameSystem != null)
+        {
+            SaveProgress();
+            if (!pauseStartedUtc.HasValue)
+                SaveGameSystem.TrackExitOutsideMainScene(true);
+        }
         incomeRate = 0;
-        
-        _saveGameSystem.Save(CurrentGameData());
     }
 
     public long EarnCoinUnits(long units)
@@ -275,20 +329,27 @@ public class GameManager : Singleton<GameManager>, IInitialize
         incomeRate = 0;
         pendingIncomeUnits = 0;
         coinRemainder = 0;
+        OfflineIncomeCoins = 0;
         scoreValue.Value = 0;
         shopManager.Reset();
         upgradeManager.Reset();
         MarkUpgradeAvailabilityDirty();
         powerValue.Value = upgradeManager.GetPowerValue();
         incomeValue.Value = shopManager.GetIncomeValue();
-        RefreshAchievements();
-        
-        _saveGameSystem.Save(CurrentGameData());
+        Achievements.Reset();
+        achievementNotifications.Clear();
+        _notificationController?.HideNotification();
+        secondaryNotification?.HideNotification();
+        LocalLeaderboardProvider.ClearBestScore();
+
+        SaveProgress();
+        PlayerPrefs.Save();
     }
 
     public void AddCoinsAndSave(long amount)
     {
         if (amount < 0) throw new System.ArgumentOutOfRangeException(nameof(amount));
+        CreditIncomeUntil(Time.timeAsDouble);
         SavedGameData data = CurrentGameData();
         data.Coins += System.Math.Min(amount, long.MaxValue - System.Math.Max(0L, data.Coins));
         _saveGameSystem.Save(data);

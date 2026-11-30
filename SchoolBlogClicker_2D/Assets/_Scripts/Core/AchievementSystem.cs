@@ -38,6 +38,15 @@ public sealed class AchievementSystem
     public decimal GetProgress(AchievementItem item) =>
         progress.TryGetValue(item, out decimal value) ? value : 0;
 
+    public void Reset()
+    {
+        foreach (string id in unlocked)
+            PlayerPrefs.DeleteKey(SaveKeyPrefix + id);
+
+        unlocked.Clear();
+        Refresh();
+    }
+
     public void Refresh()
     {
         bool changed = false;

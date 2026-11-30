@@ -9,13 +9,44 @@ public class SaveGameSystem
     private bool _isInitialized = false;
     private const string FileName = "wasilisk_data.json";
     private string _pathFileSave;
+    private static bool trackExitOutsideMainScene;
+
+    internal static DateTime SessionStartedUtc { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void StartSession()
+    {
+        SessionStartedUtc = DateTime.UtcNow;
+        trackExitOutsideMainScene = false;
+        Application.quitting -= SaveExitOutsideMainScene;
+        Application.quitting += SaveExitOutsideMainScene;
+    }
+
+    internal static void TrackExitOutsideMainScene(bool track) => trackExitOutsideMainScene = track;
+
+    private static void SaveExitOutsideMainScene()
+    {
+        if (!trackExitOutsideMainScene) return;
+
+        var saveSystem = new SaveGameSystem();
+        var data = saveSystem.LoadFromFile();
+        if (data.LastTimeExit == default) return;
+
+        data.LastTimeExit = DateTime.UtcNow;
+        saveSystem.Save(data);
+    }
 
     public void Save(SavedGameData savedGameData)
     {
         CheckPath();
         
         string json = JsonConvert.SerializeObject(savedGameData);
-        File.WriteAllText(_pathFileSave, json);
+        string temporaryPath = _pathFileSave + ".tmp";
+        File.WriteAllText(temporaryPath, json);
+        if (File.Exists(_pathFileSave))
+            File.Replace(temporaryPath, _pathFileSave, null);
+        else
+            File.Move(temporaryPath, _pathFileSave);
         Debug.Log("save");
     }
 
@@ -36,10 +67,6 @@ public class SaveGameSystem
             Debug.LogWarning($"Save file is broken. Using defaults. Reason: {ex.Message}");
             return FirstLaunchData();
         }
-
-        //// Оффлайн-прогресс
-        //double secondsOffline = (DateTime.Now.ToBinary() - dto.lastSaveTime) / 10000000d;
-        //OfflineEarnings.Calculate(secondsOffline);
     }
 
     public RuntimeSavedGameData Load()

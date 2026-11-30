@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,6 +8,7 @@ namespace _Scripts.Models.Save
     {
         public long Coins;
         public int CoinRemainder;
+        public DateTime LastTimeExit;
 
         public List<SavedUpgradeItem> UpgradeClickTree;
         public List<SavedUpgradeItem> UpgradeIncomeTree;
@@ -29,6 +31,7 @@ namespace _Scripts.Models.Save
             else
             {
                 Coins = gd.Value.Coins;
+                LastTimeExit = gd.Value.LastTimeExit;
                 const int legacyScale = 10;
                 int scale = gd.Value.CoinRemainderScale > 0 ? gd.Value.CoinRemainderScale : legacyScale;
                 long remainder = System.Math.Clamp(gd.Value.CoinRemainder, 0, scale - 1);
@@ -53,6 +56,5 @@ namespace _Scripts.Models.Save
         // }
 
 
-        //public DateTime LastTimeExit;
     }
 }

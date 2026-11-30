@@ -4,6 +4,8 @@ public class LocalLeaderboardProvider : ILeaderboardProvider
 {
     private const string BestScoreKey = "leaderboard.local.bestScore";
 
+    public static void ClearBestScore() => PlayerPrefs.DeleteKey(BestScoreKey);
+
     public void SubmitScore(long score)
     {
         var best = GetBestScore();
