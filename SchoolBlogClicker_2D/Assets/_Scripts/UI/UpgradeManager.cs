@@ -60,6 +60,10 @@ public class UpgradeManager: MonoBehaviour
     }
     
     public UpgradeStateItem GetStateItem(int id) => upgradeStates[id];
+    public long GetOwnedUpgradeCount(int id) => id == -1
+        ? upgradeStates.Values.Sum(state => (long)state.Count)
+        : upgradeStates.TryGetValue(id, out var state) ? state.Count : 0;
+
 
     public UpgradeStateItem GetPreviousStateItem(int id) => upgradeStates.TryGetValue(id - 1, out var item) ? item : null;
     

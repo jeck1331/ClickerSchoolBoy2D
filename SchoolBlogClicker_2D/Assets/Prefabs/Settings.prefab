@@ -423,7 +423,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &8706928108336940081
@@ -1153,7 +1153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 58.12666, y: -44.1}
+  m_AnchoredPosition: {x: 58.126648, y: -44.1}
   m_SizeDelta: {x: 86.6, y: 84.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1681176406459692273
@@ -3312,7 +3312,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 58.12666, y: -44.1}
+  m_AnchoredPosition: {x: 58.126648, y: -44.1}
   m_SizeDelta: {x: 86.6, y: 84.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1463485395105313413

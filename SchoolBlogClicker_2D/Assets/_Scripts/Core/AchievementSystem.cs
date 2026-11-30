@@ -1,80 +1,64 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AchievementSystem : MonoBehaviour
+public sealed class AchievementSystem
 {
-    [SerializeField] private ULongValue scoreValue;
-    [SerializeField] private ObserverSO scoreObserver;
+    private const string SaveKeyPrefix = "achievement.items.";
 
-    private readonly HashSet<string> _unlocked = new();
-    private int _critStreak;
-    private int _miniSuccessRounds;
-    private int _upgradesPurchased;
+    private readonly List<AchievementItem> items = new();
+    private readonly HashSet<string> unlocked = new(StringComparer.Ordinal);
+    private readonly Dictionary<AchievementItem, decimal> progress = new();
+    private readonly Func<AchievementItem, decimal> readMetric;
 
-    private void OnEnable()
+    public IReadOnlyList<AchievementItem> Items => items;
+    public event Action<AchievementItem> Unlocked;
+    public event Action ProgressChanged;
+
+    public AchievementSystem(AchievementItemsSO catalog, Func<AchievementItem, decimal> readMetric)
     {
-        scoreObserver.OnValueChanged += CheckScoreAchievements;
-        GameEvents.OnClickResolved += HandleClickResolved;
-        GameEvents.OnMiniGameRoundCompleted += HandleMiniRoundCompleted;
-        GameEvents.OnUpgradePurchased += HandleUpgradePurchased;
-        LoadState();
+        this.readMetric = readMetric;
+        if (catalog == null) return;
+
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in catalog.Items)
+        {
+            if (item == null || string.IsNullOrWhiteSpace(item.Id) || item.Target <= 0 || !ids.Add(item.Id))
+            {
+                Debug.LogWarning($"Invalid or duplicate achievement ID: '{item?.Id}'.", catalog);
+                continue;
+            }
+
+            items.Add(item);
+            if (PlayerPrefs.GetInt(SaveKeyPrefix + item.Id) == 1)
+                unlocked.Add(item.Id);
+        }
     }
 
-    private void OnDisable()
-    {
-        scoreObserver.OnValueChanged -= CheckScoreAchievements;
-        GameEvents.OnClickResolved -= HandleClickResolved;
-        GameEvents.OnMiniGameRoundCompleted -= HandleMiniRoundCompleted;
-        GameEvents.OnUpgradePurchased -= HandleUpgradePurchased;
-        SaveState();
-    }
+    public decimal GetProgress(AchievementItem item) =>
+        progress.TryGetValue(item, out decimal value) ? value : 0;
 
-    private void HandleClickResolved(bool isCrit, long _)
+    public void Refresh()
     {
-        _critStreak = isCrit ? _critStreak + 1 : 0;
-        if (_critStreak >= 5) Unlock("crit_streak_5");
-    }
+        bool changed = false;
+        bool unlockedAny = false;
 
-    private void HandleMiniRoundCompleted(MiniGameRoundResult result, int _)
-    {
-        if (result != MiniGameRoundResult.Success) return;
-        _miniSuccessRounds++;
-        if (_miniSuccessRounds >= 10) Unlock("mini_round_10_success");
-    }
+        foreach (var item in items)
+        {
+            bool alreadyUnlocked = unlocked.Contains(item.Id);
+            decimal current = alreadyUnlocked ? item.Target : Math.Clamp(readMetric(item), 0, item.Target);
+            changed |= current != GetProgress(item);
+            progress[item] = current;
 
-    private void HandleUpgradePurchased()
-    {
-        _upgradesPurchased++;
-        if (_upgradesPurchased >= 10) Unlock("upgrade_buy_10");
-    }
+            if (alreadyUnlocked || current < item.Target) continue;
 
-    private void CheckScoreAchievements()
-    {
-        if (scoreValue.Value >= 1000) Unlock("score_1k");
-        if (scoreValue.Value >= 100000) Unlock("score_100k");
-        if (scoreValue.Value >= 1000000) Unlock("score_1m");
-    }
+            unlocked.Add(item.Id);
+            PlayerPrefs.SetInt(SaveKeyPrefix + item.Id, 1);
+            unlockedAny = true;
+            Unlocked?.Invoke(item);
+        }
 
-    private void Unlock(string achievementId)
-    {
-        if (!_unlocked.Add(achievementId)) return;
-        Debug.Log($"Achievement unlocked: {achievementId}");
-        PlayerPrefs.SetInt($"achievement.{achievementId}", 1);
-        PlayerPrefs.Save();
-    }
-
-    private void LoadState()
-    {
-        _critStreak = PlayerPrefs.GetInt("achievement.progress.critStreak", 0);
-        _miniSuccessRounds = PlayerPrefs.GetInt("achievement.progress.miniSuccessRounds", 0);
-        _upgradesPurchased = PlayerPrefs.GetInt("achievement.progress.upgradesPurchased", 0);
-    }
-
-    private void SaveState()
-    {
-        PlayerPrefs.SetInt("achievement.progress.critStreak", _critStreak);
-        PlayerPrefs.SetInt("achievement.progress.miniSuccessRounds", _miniSuccessRounds);
-        PlayerPrefs.SetInt("achievement.progress.upgradesPurchased", _upgradesPurchased);
-        PlayerPrefs.Save();
+        if (unlockedAny) PlayerPrefs.Save();
+        if (changed) ProgressChanged?.Invoke();
     }
 }

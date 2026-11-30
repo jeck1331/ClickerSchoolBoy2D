@@ -1,5 +1,4 @@
 ﻿using _Scripts.Helpers;
-using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,6 +9,7 @@ public class UiManager : MonoBehaviour, ISubscribe, IInitialize
 
     [SerializeField] private GameObject shopMenuUI;
     [SerializeField] private GameObject upgradeMenuUI;
+    [SerializeField] private GameObject achievementsMenuUI;
     [SerializeField] private GameObject settingsMenuUI;
     [SerializeField] private GameObject miniGamesMenuUI;
     
@@ -99,16 +99,19 @@ public class UiManager : MonoBehaviour, ISubscribe, IInitialize
             settingsMenuUI.SetActive(true);
     }
     
-    public void OpenShopMenu() => ClickToMenu(shopMenuUI, new [] { upgradeMenuUI });
+    public void OpenShopMenu() => ClickToMenu(shopMenuUI, upgradeMenuUI, achievementsMenuUI);
 
-    public void OpenUpgradeMenu() => ClickToMenu(upgradeMenuUI, new [] { shopMenuUI });
+    public void OpenUpgradeMenu() => ClickToMenu(upgradeMenuUI, shopMenuUI, achievementsMenuUI);
 
-    private void ClickToMenu(GameObject menu, [CanBeNull] GameObject[] otherMenus)
+    public void OpenAchievementsMenu() => ClickToMenu(achievementsMenuUI, shopMenuUI, upgradeMenuUI);
+
+    private void ClickToMenu(GameObject menu, params GameObject[] otherMenus)
     {
+        if (menu == null) return;
         bool pauseNewState = !menu.activeSelf;
         
-        if (otherMenus is { Length: > 0 })
-            foreach (var otherMenu in otherMenus)
+        foreach (var otherMenu in otherMenus)
+            if (otherMenu != null)
                 otherMenu.SetActive(false);
         
         menu.SetActive(pauseNewState);

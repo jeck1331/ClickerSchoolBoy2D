@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using _Scripts.Models.Save;
 using JetBrains.Annotations;
 using UnityEngine;
@@ -38,6 +39,9 @@ public class GameManager : Singleton<GameManager>, IInitialize
     private bool incomeUpgradeAvailable;
     private bool clickNotificationPending;
     private bool incomeNotificationPending;
+    private readonly Queue<AchievementItem> achievementNotifications = new();
+
+    public AchievementSystem Achievements { get; private set; }
 
     void IInitialize.Initialize()
     {
@@ -51,6 +55,11 @@ public class GameManager : Singleton<GameManager>, IInitialize
         scoreValue.Value = rgd.Coins;
         powerValue.Value = upgradeManager.GetPowerValue();
         incomeValue.Value = shopManager.GetIncomeValue();
+
+        var catalog = Resources.Load<AchievementItemsSO>("StaticData/AchievementItems");
+        Achievements = new AchievementSystem(catalog, ReadAchievementMetric);
+        Achievements.Unlocked += achievementNotifications.Enqueue;
+        RefreshAchievements();
         MarkUpgradeAvailabilityDirty();
     }
 
@@ -90,6 +99,9 @@ public class GameManager : Singleton<GameManager>, IInitialize
         incomeObserver.OnValueChanged += IncomeUpdate;
         scoreObserver.OnValueChanged += MarkUpgradeAvailabilityDirty;
         GameEvents.OnUpgradePurchased += MarkUpgradeAvailabilityDirty;
+        powerObserver.OnValueChanged += RefreshAchievements;
+        incomeObserver.OnValueChanged += RefreshAchievements;
+        GameEvents.OnUpgradePurchased += RefreshAchievements;
         
         Debug.Log($"Start income {scoreValue.Value}");
         scoreObserver.Changing();
@@ -102,6 +114,17 @@ public class GameManager : Singleton<GameManager>, IInitialize
 
     private void MarkUpgradeAvailabilityDirty() => upgradeAvailabilityDirty = true;
 
+    private void RefreshAchievements() => Achievements?.Refresh();
+
+    private decimal ReadAchievementMetric(AchievementItem achievement) => achievement.Metric switch
+    {
+        AchievementMetric.ClickUpgradeCount => upgradeManager.GetOwnedUpgradeCount(achievement.UpgradeId),
+        AchievementMetric.IncomeUpgradeCount => shopManager.GetOwnedUpgradeCount(achievement.UpgradeId),
+        AchievementMetric.ClickPower => powerValue.CoinValue,
+        AchievementMetric.PassiveIncome => incomeValue.CoinValue,
+        _ => 0
+    };
+
     private void LateUpdate()
     {
         if (upgradeAvailabilityDirty)
@@ -109,6 +132,9 @@ public class GameManager : Singleton<GameManager>, IInitialize
             upgradeAvailabilityDirty = false;
             RefreshUpgradeAvailability();
         }
+
+        while (achievementNotifications.Count > 0 && GetFreeNotification() is { } notification)
+            notification.ShowAchievementNotification(achievementNotifications.Dequeue(), _notificationController);
 
         if (clickNotificationPending && TryShowUpgradeNotification(isIncome: false))
             clickNotificationPending = false;
@@ -118,19 +144,26 @@ public class GameManager : Singleton<GameManager>, IInitialize
 
     private bool TryShowUpgradeNotification(bool isIncome)
     {
-        if (_notificationController == null ||
-            _notificationController.IsShowingUpgrade(isIncome) ||
+        if ((_notificationController != null && _notificationController.IsShowingUpgrade(isIncome)) ||
             (secondaryNotification != null && secondaryNotification.IsShowingUpgrade(isIncome)))
-            return false;
+            return true;
 
-        var notification = _notificationController.gameObject.activeSelf
-            ? secondaryNotification
-            : _notificationController;
-        if (notification == null || notification.gameObject.activeSelf)
-            return false;
+        var notification = GetFreeNotification();
+        if (notification == null) return false;
 
         notification.ShowUpgradeNotification(isIncome, _notificationController);
         return true;
+    }
+
+    private NotificationController GetFreeNotification()
+    {
+        if (IsFree(_notificationController)) return _notificationController;
+        if (IsFree(secondaryNotification)) return secondaryNotification;
+        return null;
+
+        static bool IsFree(NotificationController notification) =>
+            notification != null && notification.enabled && !notification.gameObject.activeSelf &&
+            (notification.transform.parent == null || notification.transform.parent.gameObject.activeInHierarchy);
     }
 
     private void RefreshUpgradeAvailability()
@@ -209,6 +242,9 @@ public class GameManager : Singleton<GameManager>, IInitialize
         incomeObserver.OnValueChanged -= IncomeUpdate;
         scoreObserver.OnValueChanged -= MarkUpgradeAvailabilityDirty;
         GameEvents.OnUpgradePurchased -= MarkUpgradeAvailabilityDirty;
+        powerObserver.OnValueChanged -= RefreshAchievements;
+        incomeObserver.OnValueChanged -= RefreshAchievements;
+        GameEvents.OnUpgradePurchased -= RefreshAchievements;
         
         if (_autoSaveCoroutine != null)
             StopCoroutine(_autoSaveCoroutine);
@@ -245,6 +281,7 @@ public class GameManager : Singleton<GameManager>, IInitialize
         MarkUpgradeAvailabilityDirty();
         powerValue.Value = upgradeManager.GetPowerValue();
         incomeValue.Value = shopManager.GetIncomeValue();
+        RefreshAchievements();
         
         _saveGameSystem.Save(CurrentGameData());
     }
