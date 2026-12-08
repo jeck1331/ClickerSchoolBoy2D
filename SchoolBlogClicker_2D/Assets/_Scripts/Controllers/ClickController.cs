@@ -1,10 +1,25 @@
+using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class ClickController : MonoBehaviour
 {
+    private string[] rndStrings = new []
+    {
+        "1",
+        "boy",
+        "school is bad",
+        "2+2x2=8?",
+        "papoi",
+        "SchoolBoy",
+        "asdwqe qwdaq qwe ",
+        "asd qwdqwdsad asd",
+        "created from room"
+    };
     private InputAction _pointerAction;
     private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
@@ -18,6 +33,11 @@ public class ClickController : MonoBehaviour
     
     [SerializeField] private RectTransform hitArea;
     [SerializeField] private Canvas canvas;
+
+    [SerializeField] private Animator boyAnimator;
+    [SerializeField] private TMP_Text monitorAnimationText;
+
+    private Coroutine monitorAnimationTextCoroutine = null;
     private Camera UICamera => canvas.worldCamera;
     private Camera _worldCamera;
 
@@ -38,8 +58,13 @@ public class ClickController : MonoBehaviour
     {
         _pointerAction.performed -= OnClick;
         GameplayPauseService.OnPauseChanged -= HandlePauseChanged;
+        if (monitorAnimationTextCoroutine != null)
+        {
+            StopCoroutine(monitorAnimationTextCoroutine);
+            monitorAnimationTextCoroutine = null;
+        }
     }
-    
+
     private void OnClick(InputAction.CallbackContext ctx)
     {
         if (GameplayPauseService.IsGameplayInputPaused)
@@ -52,6 +77,12 @@ public class ClickController : MonoBehaviour
         
         if (TryHitMiniGameCircle(screenPosition)) return;
         if (!IsInside(screenPosition)) return;
+        
+        boyAnimator.SetBool("isPrint", true);
+        if (monitorAnimationTextCoroutine == null)
+        {
+            monitorAnimationTextCoroutine = StartCoroutine(MonitorAnimationTextPrinting());
+        }
 
         long rewardUnits = CritCalculator.CalculateHitRewardUnits(clickPowerValue.Value, scoreValue.Value, critConfig, out var isCrit);
         long hitReward = GameManager.Instance.EarnCoinUnits(rewardUnits);
@@ -74,7 +105,7 @@ public class ClickController : MonoBehaviour
             }
             AudioManager.Instance?.PlaySfx(SfxType.Click);
         }
-
+        
         GameEvents.ClickResolved(isCrit, hitReward);
     }
 
@@ -119,5 +150,33 @@ public class ClickController : MonoBehaviour
     private void HandlePauseChanged(bool isPaused)
     {
         
+    }
+
+    private IEnumerator MonitorAnimationTextPrinting()
+    {
+        bool isPrint = true;
+        while (true)
+        {
+            if (boyAnimator.GetBool("isPrint"))
+            {
+                isPrint = true;
+                if (monitorAnimationText.text.Length > 100) monitorAnimationText.text = "";
+                monitorAnimationText.text += $"{rndStrings[Random.Range(0, rndStrings.Length - 1)]} ";
+                yield return new WaitForSeconds(0.25f);
+            }
+            else
+            {
+                if (isPrint)
+                {
+                    isPrint = false;
+                    yield return new WaitForSeconds(0.5f);
+                }
+                
+                monitorAnimationText.text = "";
+                StopCoroutine(monitorAnimationTextCoroutine);
+                monitorAnimationTextCoroutine = null;
+                yield return null;
+            }
+        }
     }
 }

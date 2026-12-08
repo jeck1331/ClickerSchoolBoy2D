@@ -1,0 +1,1520 @@
+fileFormatVersion: 2
+guid: 110406a2f105e6444a35bcf7522a37b9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 20234357657232966
+    second: new-school-boy-pack_0
+  - first:
+      213: -6900169432012820929
+    second: new-school-boy-pack_1
+  - first:
+      213: -2310133204331259764
+    second: new-school-boy-pack_2
+  - first:
+      213: -1773212015471442353
+    second: new-school-boy-pack_3
+  - first:
+      213: -4580794694770624954
+    second: new-school-boy-pack_4
+  - first:
+      213: -8955696478642817075
+    second: new-school-boy-pack_5
+  - first:
+      213: -3439399070338457084
+    second: new-school-boy-pack_6
+  - first:
+      213: 2696228529355028095
+    second: new-school-boy-pack_7
+  - first:
+      213: -3267307537861878793
+    second: new-school-boy-pack_8
+  - first:
+      213: 5818875506291053826
+    second: new-school-boy-pack_9
+  - first:
+      213: -7096328448245677882
+    second: new-school-boy-pack_10
+  - first:
+      213: 5947557008653766305
+    second: new-school-boy-pack_11
+  - first:
+      213: -6303151039771403848
+    second: new-school-boy-pack_12
+  - first:
+      213: 7240412358114324939
+    second: new-school-boy-pack_13
+  - first:
+      213: 5755593698093406156
+    second: new-school-boy-pack_14
+  - first:
+      213: -6259195933212482077
+    second: new-school-boy-pack_15
+  - first:
+      213: -3316668129896784384
+    second: new-school-boy-pack_16
+  - first:
+      213: 4944212305765317537
+    second: new-school-boy-pack_17
+  - first:
+      213: -1129184883853545176
+    second: new-school-boy-pack_18
+  - first:
+      213: 1908738775831572565
+    second: new-school-boy-pack_19
+  - first:
+      213: 859763981346180574
+    second: new-school-boy-pack_20
+  - first:
+      213: -2692659553456547841
+    second: new-school-boy-pack_21
+  - first:
+      213: -5544146933218258848
+    second: new-school-boy-pack_22
+  - first:
+      213: 2958721150652408683
+    second: new-school-boy-pack_23
+  - first:
+      213: 2501399965848675136
+    second: new-school-boy-pack_24
+  - first:
+      213: -3164611720790029818
+    second: new-school-boy-pack_25
+  - first:
+      213: 1124075136388064331
+    second: new-school-boy-pack_26
+  - first:
+      213: 3753587650637659363
+    second: new-school-boy-pack_27
+  - first:
+      213: -869559228654765372
+    second: new-school-boy-pack_28
+  - first:
+      213: -1560260210804629760
+    second: new-school-boy-pack_29
+  - first:
+      213: -5260655675853726019
+    second: new-school-boy-pack_30
+  - first:
+      213: 5473890691189764731
+    second: new-school-boy-pack_31
+  - first:
+      213: 4336798746982336993
+    second: new-school-boy-pack_32
+  - first:
+      213: 4982032495460437957
+    second: new-school-boy-pack_33
+  - first:
+      213: 7790882175879873707
+    second: new-school-boy-pack_34
+  - first:
+      213: -6975994489454337465
+    second: new-school-boy-pack_35
+  - first:
+      213: 7478536790211767231
+    second: new-school-boy-pack_36
+  - first:
+      213: -3584240255740158958
+    second: new-school-boy-pack_37
+  - first:
+      213: -2885712301327606513
+    second: new-school-boy-pack_38
+  - first:
+      213: -8825238615474163359
+    second: new-school-boy-pack_39
+  - first:
+      213: -36550026647412852
+    second: new-school-boy-pack_40
+  - first:
+      213: 3571650922838177935
+    second: new-school-boy-pack_41
+  - first:
+      213: -1719957479706176623
+    second: new-school-boy-pack_42
+  - first:
+      213: -1693533203785732300
+    second: new-school-boy-pack_43
+  - first:
+      213: -7565932215913258072
+    second: new-school-boy-pack_44
+  - first:
+      213: -590150854718803927
+    second: new-school-boy-pack_45
+  - first:
+      213: 2354285748605103619
+    second: new-school-boy-pack_46
+  - first:
+      213: -6342619874237374498
+    second: new-school-boy-pack_47
+  - first:
+      213: 256115284927309621
+    second: new-school-boy-pack_48
+  - first:
+      213: -6138172595649211763
+    second: new-school-boy-pack_49
+  - first:
+      213: -7457849053262518466
+    second: new-school-boy-pack_50
+  - first:
+      213: 7811110186376500881
+    second: new-school-boy-pack_51
+  - first:
+      213: 6574310991789623344
+    second: new-school-boy-pack_52
+  - first:
+      213: -1283741852135271943
+    second: new-school-boy-pack_53
+  - first:
+      213: 2099025969950436059
+    second: new-school-boy-pack_54
+  - first:
+      213: 4649113713529179427
+    second: new-school-boy-pack_55
+  - first:
+      213: 7704108264927623510
+    second: new-school-boy-pack_56
+  - first:
+      213: 3790337570937679613
+    second: new-school-boy-pack_57
+  - first:
+      213: 4161312558683478054
+    second: new-school-boy-pack_58
+  - first:
+      213: 5202232637080207097
+    second: new-school-boy-pack_59
+  - first:
+      213: 5919356196619647410
+    second: new-school-boy-pack_60
+  - first:
+      213: -7017185365364832525
+    second: new-school-boy-pack_61
+  - first:
+      213: -1112458074986921027
+    second: new-school-boy-pack_62
+  - first:
+      213: 2740555599702804756
+    second: new-school-boy-pack_63
+  - first:
+      213: 357912336315688195
+    second: new-school-boy-pack_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: boy-seat_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1059
+        width: 150
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646ea648a03e74000800000000000000
+      internalID: 20234357657232966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_seat_2
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1056
+        width: 168
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3eedd2d57cad30a0800000000000000
+      internalID: -6900169432012820929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_seat_3
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 1061
+        width: 139
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f46ce5a11194467e0800000000000000
+      internalID: -1773212015471442353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_derg_1
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 878
+        width: 142
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c041d0dfd6c48d90800000000000000
+      internalID: -7096328448245677882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_seat_4
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 878
+        width: 139
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae413e7697f98250800000000000000
+      internalID: 5947557008653766305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_0
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 596
+        width: 118
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ac542286a0514d0800000000000000
+      internalID: -3164611720790029818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_side_0
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 596
+        width: 126
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4462458164899f00800000000000000
+      internalID: 1124075136388064331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_3
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 492
+        width: 119
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf4f5f982cb32540800000000000000
+      internalID: 4982032495460437957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_stay_0
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 373
+        width: 66
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb2344769919c760800000000000000
+      internalID: 7478536790211767231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_step_0
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 376
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21cd3fe3a78324ec0800000000000000
+      internalID: -3584240255740158958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_step_1
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 375
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d946b73f3e3f7d0800000000000000
+      internalID: -2885712301327606513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_step_2
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 373
+        width: 65
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1613a92cc34768580800000000000000
+      internalID: -8825238615474163359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_stay_1
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 374
+        width: 67
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f5625c1f52e7ff0800000000000000
+      internalID: -36550026647412852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_stay_3
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 373
+        width: 82
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1935651f8cb7128e0800000000000000
+      internalID: -1719957479706176623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: display_loading
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 157
+        width: 212
+        height: 196
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fa50d168c5f78e0800000000000000
+      internalID: -1693533203785732300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_stay_2
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 373
+        width: 80
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a36ec35cb8600790800000000000000
+      internalID: -7565932215913258072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: display_on
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 157
+        width: 214
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf9fba34dc7af7a0800000000000000
+      internalID: -6342619874237374498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: display_off
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 157
+        width: 223
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37edc7acc5608890800000000000000
+      internalID: -7457849053262518466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soda_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 26
+        width: 63
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fefb14550b023840800000000000000
+      internalID: 5202232637080207097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keyboard_0
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 24
+        width: 206
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b975864917c52250800000000000000
+      internalID: 5919356196619647410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouse_0
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 32
+        width: 86
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f60c5eb613fd9e90800000000000000
+      internalID: -7017185365364832525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nintendo_switch_0
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 27
+        width: 150
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3c3ec5641cf80f0800000000000000
+      internalID: -1112458074986921027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mystery_cube_0
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 20
+        width: 116
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4194e7f3cc8680620800000000000000
+      internalID: 2740555599702804756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gym_0
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 26
+        width: 156
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305a3d2af5f87f400800000000000000
+      internalID: 357912336315688195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy-seat_1
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 1059
+        width: 150
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e922a979e18c38d45b9cf073b1a1b3f6
+      internalID: 1054307762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_print_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 878
+        width: 134
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf25712954819d742b12cd825b32b5e1
+      internalID: -1142870482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_print_1
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 878
+        width: 137
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1d29024a56bbf4ab66d7c7fef8dec3
+      internalID: 2043452330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_print_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 880
+        width: 135
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cc81439381d3784c8b1622a64f196a3
+      internalID: -1273133261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_print_4
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 878
+        width: 144
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94637c850a457a14fa3e7bd91098950c
+      internalID: -1767526745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: robot_stay_4
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 376
+        width: 71
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b70b3fb4b39f94b40bf938ac94a59be0
+      internalID: -2052041603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_1
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 597
+        width: 126
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddd24dec55d4424abef243a474a6b6d
+      internalID: -1558983212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_2
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 494
+        width: 118
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1820c28f59d3bf4ca6872729af7ab20
+      internalID: -134922727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_zzz
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 493
+        width: 116
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91847cf7b6721474e9b9bede4d66cc1b
+      internalID: 1080095356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_4
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 594
+        width: 115
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e6ba6217394e64396760a1bc3b7874
+      internalID: 1421820147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_stay_0
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 590
+        width: 139
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f4e48ed0dc0ea849be7e8ea1479702f
+      internalID: 1218768059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_side_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 586
+        width: 137
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12e2ec101383cd54bb7abe36751ee527
+      internalID: 2059563324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_side_2
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 585
+        width: 140
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46495fcac42434a45b23917ac79bcea1
+      internalID: -632312427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_5
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 493
+        width: 119
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd7bb23018b80944c821fac61ea38d34
+      internalID: 294249059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_open_eyes_0
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 493
+        width: 118
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25fae9dcea4e02542bc5efa5c52416f9
+      internalID: 143447314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_miy
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 496
+        width: 116
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec4968584f623b4eae7e11ec9fe10cc
+      internalID: -569838301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_sleep_6
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 493
+        width: 112
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7966cc82c05c6d7499a607e9a59db9e7
+      internalID: 595666976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_miy-2
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 493
+        width: 115
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4307c9660ff866e4882f5ff88d938679
+      internalID: 1763196548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_derg_0
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1060
+        width: 145
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f743e4d81ece44b4a957931316b96dbe
+      internalID: 154502353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_seat_5
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 879
+        width: 143
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b832e9b5784633d4f9097203b00eac00
+      internalID: 848934144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_drink_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 695
+        width: 144
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba5b786dd6db6994faaecefe6757e0a5
+      internalID: 1171382151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_drink_1
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 691
+        width: 138
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe41e46e49e94e4b9e7eccd6305aafe
+      internalID: -1205147066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_drink_2
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 692
+        width: 144
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a15512797e2dfee4b8547981c2dd38d1
+      internalID: -590008610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_drink_3
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 692
+        width: 149
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1835614c003e37f47832d22f56fb353d
+      internalID: -389157965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boy_drink_4
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 687
+        width: 154
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 319d5280da27a1647955f3e1a8a664ac
+      internalID: 851702731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 72abd9a3c6d8214418da010a87a97b73
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      4: -2052041603
+      boy-seat_0: 20234357657232966
+      boy-seat_1: 1054307762
+      boy_derg_0: 154502353
+      boy_derg_1: -7096328448245677882
+      boy_drink_0: 1171382151
+      boy_drink_1: -1205147066
+      boy_drink_2: -590008610
+      boy_drink_3: -389157965
+      boy_drink_4: 851702731
+      boy_print_0: -1142870482
+      boy_print_1: 2043452330
+      boy_print_3: -1273133261
+      boy_print_4: -1767526745
+      boy_seat_2: -6900169432012820929
+      boy_seat_3: -1773212015471442353
+      boy_seat_4: 5947557008653766305
+      boy_seat_5: 848934144
+      cat_miy: -569838301
+      cat_miy-2: 1763196548
+      cat_open_eyes_0: 143447314
+      cat_side_0: 1124075136388064331
+      cat_side_1: 2059563324
+      cat_side_2: -632312427
+      cat_sleep_0: -3164611720790029818
+      cat_sleep_1: -1558983212
+      cat_sleep_2: -134922727
+      cat_sleep_3: 4982032495460437957
+      cat_sleep_4: 1421820147
+      cat_sleep_5: 294249059
+      cat_sleep_6: 595666976
+      cat_sleep_zzz: 1080095356
+      cat_stay_0: 1218768059
+      display_loading: -1693533203785732300
+      display_off: -7457849053262518466
+      display_on: -6342619874237374498
+      gym_0: 357912336315688195
+      keyboard_0: 5919356196619647410
+      mouse_0: -7017185365364832525
+      mystery_cube_0: 2740555599702804756
+      new-school-boy-pack_12: -6303151039771403848
+      new-school-boy-pack_13: 7240412358114324939
+      new-school-boy-pack_14: 5755593698093406156
+      new-school-boy-pack_15: -6259195933212482077
+      new-school-boy-pack_16: -3316668129896784384
+      new-school-boy-pack_17: 4944212305765317537
+      new-school-boy-pack_18: -1129184883853545176
+      new-school-boy-pack_19: 1908738775831572565
+      new-school-boy-pack_2: -2310133204331259764
+      new-school-boy-pack_20: 859763981346180574
+      new-school-boy-pack_21: -2692659553456547841
+      new-school-boy-pack_22: -5544146933218258848
+      new-school-boy-pack_23: 2958721150652408683
+      new-school-boy-pack_24: 2501399965848675136
+      new-school-boy-pack_27: 3753587650637659363
+      new-school-boy-pack_28: -869559228654765372
+      new-school-boy-pack_29: -1560260210804629760
+      new-school-boy-pack_30: -5260655675853726019
+      new-school-boy-pack_31: 5473890691189764731
+      new-school-boy-pack_32: 4336798746982336993
+      new-school-boy-pack_34: 7790882175879873707
+      new-school-boy-pack_35: -6975994489454337465
+      new-school-boy-pack_4: -4580794694770624954
+      new-school-boy-pack_41: 3571650922838177935
+      new-school-boy-pack_45: -590150854718803927
+      new-school-boy-pack_46: 2354285748605103619
+      new-school-boy-pack_48: 256115284927309621
+      new-school-boy-pack_49: -6138172595649211763
+      new-school-boy-pack_5: -8955696478642817075
+      new-school-boy-pack_51: 7811110186376500881
+      new-school-boy-pack_52: 6574310991789623344
+      new-school-boy-pack_53: -1283741852135271943
+      new-school-boy-pack_54: 2099025969950436059
+      new-school-boy-pack_55: 4649113713529179427
+      new-school-boy-pack_56: 7704108264927623510
+      new-school-boy-pack_57: 3790337570937679613
+      new-school-boy-pack_58: 4161312558683478054
+      new-school-boy-pack_6: -3439399070338457084
+      new-school-boy-pack_7: 2696228529355028095
+      new-school-boy-pack_8: -3267307537861878793
+      new-school-boy-pack_9: 5818875506291053826
+      nintendo_switch_0: -1112458074986921027
+      robot_stay_0: 7478536790211767231
+      robot_stay_1: -36550026647412852
+      robot_stay_2: -7565932215913258072
+      robot_stay_3: -1719957479706176623
+      robot_stay_4: -2052041603
+      robot_step_0: -3584240255740158958
+      robot_step_1: -2885712301327606513
+      robot_step_2: -8825238615474163359
+      soda_0: 5202232637080207097
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
