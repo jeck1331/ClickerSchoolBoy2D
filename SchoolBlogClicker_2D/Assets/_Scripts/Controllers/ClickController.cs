@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -22,6 +23,7 @@ public class ClickController : MonoBehaviour
     };
     private InputAction _pointerAction;
     private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
+    private readonly List<Collider2D> _sceneObjectHits = new List<Collider2D>(8);
 
     [SerializeField] private ULongValue scoreValue;
     [SerializeField] private UIntValue clickPowerValue;
@@ -33,6 +35,9 @@ public class ClickController : MonoBehaviour
     
     [SerializeField] private RectTransform hitArea;
     [SerializeField] private Canvas canvas;
+    [SerializeField] private SceneInteractableObject[] sceneInteractableObjects = Array.Empty<SceneInteractableObject>();
+    [Tooltip("Optional layer filter. Nothing checks all layers.")]
+    [SerializeField] private LayerMask interactableLayerMask;
 
     [SerializeField] private Animator boyAnimator;
     [SerializeField] private TMP_Text monitorAnimationText;
@@ -76,8 +81,15 @@ public class ClickController : MonoBehaviour
         Vector2 screenPosition = pointer.position.ReadValue();
         
         if (TryHitMiniGameCircle(screenPosition)) return;
-        if (!IsInside(screenPosition)) return;
-        
+
+        if (IsInside(screenPosition))
+            ResolveClickReward(screenPosition);
+
+        TryHitSceneObject(screenPosition);
+    }
+
+    private void ResolveClickReward(Vector2 screenPosition)
+    {
         boyAnimator.SetBool("isPrint", true);
         if (monitorAnimationTextCoroutine == null)
         {
@@ -127,6 +139,33 @@ public class ClickController : MonoBehaviour
         return true;
     }
     
+    private bool TryHitSceneObject(Vector2 screenPosition)
+    {
+        if (sceneInteractableObjects == null || sceneInteractableObjects.Length == 0 || _worldCamera == null)
+            return false;
+
+        var filter = new ContactFilter2D { useTriggers = Physics2D.queriesHitTriggers };
+        if (interactableLayerMask.value != 0)
+            filter.SetLayerMask(interactableLayerMask);
+
+        Vector2 worldPosition = ScreenToWorldPosition(screenPosition);
+        int hitCount = Physics2D.OverlapPoint(worldPosition, filter, _sceneObjectHits);
+        for (int i = 0; i < hitCount; i++)
+        {
+            if (_sceneObjectHits[i] == null) continue;
+
+            var interactable = _sceneObjectHits[i].GetComponentInParent<SceneInteractableObject>();
+            if (interactable == null || !interactable.isActiveAndEnabled ||
+                Array.IndexOf(sceneInteractableObjects, interactable) < 0)
+                continue;
+
+            interactable.OnInteracted(screenPosition);
+            return true;
+        }
+
+        return false;
+    }
+
     private Vector3 ScreenToWorldPosition(Vector2 screenPosition)
     {
         if (_worldCamera == null)
