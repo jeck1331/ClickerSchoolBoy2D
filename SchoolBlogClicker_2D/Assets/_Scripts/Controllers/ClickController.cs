@@ -43,6 +43,18 @@ public class ClickController : MonoBehaviour
     [SerializeField] private Animator monitorAnimator;
     [SerializeField] private TMP_Text monitorAnimationText;
 
+    [Header("Click Reward Popup")]
+    [SerializeField] private Animator clickRewardPopupPrefab;
+    [SerializeField, Min(0.01f)] private float clickRewardPopupDuration = 0.25f;
+
+    private const int InitialRewardPopupCount = 8;
+    private const float CriticalRewardPopupScale = 1.6f;
+    private static readonly int RewardPopupState = Animator.StringToHash("Base Layer.RiseAndFade");
+    private readonly List<(Animator Animator, TMP_Text Label)> _rewardPopups = new(InitialRewardPopupCount);
+    private RectTransform _rewardPopupParent;
+    private Camera _rewardPopupCamera;
+    private float _rewardPopupClipLength;
+
     private Coroutine monitorAnimationTextCoroutine = null;
     private Camera UICamera => canvas.worldCamera;
     private Camera _worldCamera;
@@ -51,6 +63,16 @@ public class ClickController : MonoBehaviour
     {
         _pointerAction = InputSystem.actions.FindAction("Pointer");
         _worldCamera = Camera.main;
+
+        if (clickRewardPopupPrefab == null || canvas == null)
+            return;
+
+        Canvas rootCanvas = canvas.rootCanvas;
+        _rewardPopupParent = (RectTransform)rootCanvas.transform;
+        _rewardPopupCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
+        _rewardPopupClipLength = clickRewardPopupPrefab.runtimeAnimatorController.animationClips[0].length;
+        for (int i = 0; i < InitialRewardPopupCount; i++)
+            CreateRewardPopup();
     }
 
     private void OnEnable()
@@ -64,11 +86,70 @@ public class ClickController : MonoBehaviour
     {
         _pointerAction.performed -= OnClick;
         GameplayPauseService.OnPauseChanged -= HandlePauseChanged;
+        foreach (var popup in _rewardPopups)
+        {
+            if (popup.Animator != null)
+                popup.Animator.gameObject.SetActive(false);
+        }
+
         if (monitorAnimationTextCoroutine != null)
         {
             StopCoroutine(monitorAnimationTextCoroutine);
             monitorAnimationTextCoroutine = null;
         }
+    }
+
+    private void LateUpdate()
+    {
+        foreach (var popup in _rewardPopups)
+        {
+            if (popup.Animator.gameObject.activeSelf &&
+                popup.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f)
+                popup.Animator.gameObject.SetActive(false);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var popup in _rewardPopups)
+        {
+            if (popup.Animator != null)
+                Destroy(popup.Animator.gameObject);
+        }
+    }
+
+    private void ShowRewardPopup(Vector2 screenPosition, long reward, bool isCrit)
+    {
+        Vector2 animationScreenPosition = new Vector2(screenPosition.x + 20f, screenPosition.y);
+        if (_rewardPopupParent == null ||
+            !RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                _rewardPopupParent, animationScreenPosition, _rewardPopupCamera, out Vector2 position))
+            return;
+
+        int index = 0;
+        while (index < _rewardPopups.Count && _rewardPopups[index].Animator.gameObject.activeSelf)
+            index++;
+
+        var popup = index < _rewardPopups.Count ? _rewardPopups[index] : CreateRewardPopup();
+        popup.Label.text = $"+{reward}";
+        Transform popupTransform = popup.Animator.transform;
+        popupTransform.localPosition = position;
+        popupTransform.localScale = clickRewardPopupPrefab.transform.localScale * (isCrit ? CriticalRewardPopupScale : 1f);
+        popupTransform.SetAsLastSibling();
+
+        popup.Animator.gameObject.SetActive(true);
+        popup.Animator.speed = _rewardPopupClipLength / Mathf.Max(0.01f, clickRewardPopupDuration);
+        popup.Animator.Play(RewardPopupState, 0, 0f);
+        popup.Animator.Update(0f);
+    }
+
+    private (Animator Animator, TMP_Text Label) CreateRewardPopup()
+    {
+        Animator animator = Instantiate(clickRewardPopupPrefab, _rewardPopupParent);
+        animator.gameObject.SetActive(false);
+        var popup = (animator, animator.GetComponentInChildren<TMP_Text>(true));
+        _rewardPopups.Add(popup);
+        return popup;
     }
 
     private void OnClick(InputAction.CallbackContext ctx)
@@ -102,6 +183,7 @@ public class ClickController : MonoBehaviour
 
         long rewardUnits = CritCalculator.CalculateHitRewardUnits(clickPowerValue.Value, scoreValue.Value, critConfig, out var isCrit);
         long hitReward = GameManager.Instance.EarnCoinUnits(rewardUnits);
+        ShowRewardPopup(screenPosition, hitReward, isCrit);
         Debug.Log($"Hit Reward: {hitReward}, isCrit: {isCrit}");
         if (isCrit)
         {

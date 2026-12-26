@@ -7189,6 +7189,8 @@ MonoBehaviour:
   boyAnimator: {fileID: 1004226042}
   monitorAnimator: {fileID: 472593759}
   monitorAnimationText: {fileID: 550513237}
+  clickRewardPopupPrefab: {fileID: 7571658037736170780, guid: d739985e2c564b441914134be0a9fcd0, type: 3}
+  clickRewardPopupDuration: 0.25
 --- !u!4 &1251624137
 Transform:
   m_ObjectHideFlags: 0
