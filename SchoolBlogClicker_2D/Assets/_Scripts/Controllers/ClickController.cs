@@ -40,6 +40,7 @@ public class ClickController : MonoBehaviour
     [SerializeField] private LayerMask interactableLayerMask;
 
     [SerializeField] private Animator boyAnimator;
+    [SerializeField] private Animator monitorAnimator;
     [SerializeField] private TMP_Text monitorAnimationText;
 
     private Coroutine monitorAnimationTextCoroutine = null;
@@ -90,10 +91,13 @@ public class ClickController : MonoBehaviour
 
     private void ResolveClickReward(Vector2 screenPosition)
     {
-        boyAnimator.SetBool("isPrint", true);
-        if (monitorAnimationTextCoroutine == null)
+        if (!monitorAnimator.GetBool("isAnimating") && !monitorAnimator.GetBool("isClicked"))
         {
-            monitorAnimationTextCoroutine = StartCoroutine(MonitorAnimationTextPrinting());
+            boyAnimator.SetBool("isPrint", true);
+            if (monitorAnimationTextCoroutine == null)
+            {
+                monitorAnimationTextCoroutine = StartCoroutine(MonitorAnimationTextPrinting());
+            }
         }
 
         long rewardUnits = CritCalculator.CalculateHitRewardUnits(clickPowerValue.Value, scoreValue.Value, critConfig, out var isCrit);
